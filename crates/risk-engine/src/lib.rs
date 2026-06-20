@@ -127,6 +127,7 @@ fn evaluate_rules(event: &SignalEvent, baseline: &UserBaseline) -> Vec<RiskFacto
         new_device(event, baseline),
         impossible_travel(event, baseline),
         recovery_after_failed_logins(event),
+        privileged_action_after_failed_logins(event),
         off_hours_privileged_access(event, baseline),
         behavioral_deviation(event.behavioral.as_ref(), baseline),
         high_value_new_channel(event, baseline),
@@ -175,6 +176,18 @@ fn recovery_after_failed_logins(event: &SignalEvent) -> RiskFactor {
         35.0,
         triggered,
         false,
+    )
+}
+
+fn privileged_action_after_failed_logins(event: &SignalEvent) -> RiskFactor {
+    let triggered =
+        event.event_type == EventType::PrivilegedAction && event.failed_login_count_10m >= 3;
+    factor(
+        "privileged_action_after_failed_logins",
+        "Privileged action was attempted after repeated authentication failures.",
+        45.0,
+        triggered,
+        true,
     )
 }
 
@@ -346,6 +359,18 @@ mod tests {
         let mut event = base_event("admin-1");
         event.event_type = EventType::PrivilegedAction;
         event.timestamp = Utc.with_ymd_and_hms(2026, 6, 21, 2, 0, 0).unwrap();
+
+        let assessment = engine.assess(&event);
+
+        assert_eq!(assessment.decision, Decision::SocAlert);
+    }
+
+    #[test]
+    fn privileged_action_after_failures_alerts_without_prior_baseline() {
+        let engine = RiskEngine::new();
+        let mut event = base_event("admin-2");
+        event.event_type = EventType::PrivilegedAction;
+        event.failed_login_count_10m = 5;
 
         let assessment = engine.assess(&event);
 

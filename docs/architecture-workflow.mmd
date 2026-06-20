@@ -1,0 +1,17 @@
+flowchart LR
+  Web[Browser extension / Web SDK] --> Gateway[Axum edge gateway]
+  Mobile[Mobile SDK simulation] --> Gateway
+  API[API / B2B simulation] --> Gateway
+  Branch[Branch / ATM simulation] --> Gateway
+  Internal[Staff portal simulation] --> Gateway
+  Gateway --> Engine[Explainable Rust risk engine]
+  Engine --> Rules[Rules: new device, geo jump, recovery risk, behavioral deviation, privileged misuse]
+  Engine --> Baseline[Per-user behavioral baseline]
+  Rules --> Decision[Risk score + decision]
+  Baseline --> Decision
+  Decision --> Low[Silent pass]
+  Decision --> Medium[Soft challenge]
+  Decision --> High[Hard block]
+  Decision --> Critical[SOC alert]
+  Gateway --> Stream[WebSocket live feed]
+  Stream --> Dashboard[SOC dashboard]
