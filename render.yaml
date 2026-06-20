@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: identity-trust-demo
+    runtime: rust
+    plan: free
+    buildCommand: cargo build --release -p gateway
+    startCommand: ./target/release/gateway
+    healthCheckPath: /health
+    autoDeploy: true

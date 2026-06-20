@@ -61,7 +61,10 @@ async fn main() -> anyhow::Result<()> {
         .layer(TraceLayer::new_for_http())
         .with_state(state);
 
-    let addr: SocketAddr = "127.0.0.1:8080".parse()?;
+    let port = std::env::var("PORT").unwrap_or_else(|_| "8080".to_string());
+    let addr: SocketAddr = format!("0.0.0.0:{port}")
+        .parse()
+        .context("parsing bind address")?;
     info!("identity trust gateway listening on http://{addr}");
     let listener = tokio::net::TcpListener::bind(addr)
         .await

@@ -80,3 +80,7 @@ cargo test --workspace
 ## Submission Help
 
 Use [docs/SUBMISSION.md](docs/SUBMISSION.md) for the form fields and [docs/DEMO.md](docs/DEMO.md) for demo instructions.
+
+## Deploy On Render
+
+This repo includes `render.yaml`. Connect the GitHub repo to Render and create a Blueprint or a Web Service. The gateway binds to `0.0.0.0:$PORT` in production and serves both the API and dashboard.
