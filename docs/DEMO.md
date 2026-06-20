@@ -33,7 +33,10 @@ Expected demo moments:
 2. Enable developer mode.
 3. Load unpacked extension from `extension/`.
 4. Keep the gateway running on `http://127.0.0.1:8080`.
-5. Submit any login-like form. The extension posts web-channel behavioral features without collecting raw keystrokes.
+5. Open `http://127.0.0.1:8080/assets/test-login.html`.
+6. Move the mouse, type in the form, and submit it. The extension posts web-channel behavioral features without collecting raw keystrokes.
+
+If you test a `file://` HTML page instead, enable `Allow access to file URLs` for the extension in `chrome://extensions`.
 
 ## Deployment Recommendation
 
