@@ -66,3 +66,17 @@ extension/           Manifest V3 web-channel signal collector
 ## Production Expansion Path
 
 This prototype can be expanded into the enterprise architecture from the design notes by replacing direct in-process scoring with Kafka or Redpanda topics, moving the baseline into Redis/Postgres feature stores, adding dedicated enrichment workers, serving heavy ML/KYC models through ONNX or Python gRPC services, and externalizing policy through Rego/OPA.
+
+## Quality Gates
+
+Run these before pushing:
+
+```powershell
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+```
+
+## Submission Help
+
+Use [docs/SUBMISSION.md](docs/SUBMISSION.md) for the form fields and [docs/DEMO.md](docs/DEMO.md) for demo instructions.

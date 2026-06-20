@@ -49,7 +49,7 @@ fn normal_event(tick: usize, rng: &mut impl Rng) -> SignalEvent {
         event_id: Uuid::new_v4(),
         user_id,
         channel,
-        event_type: if tick % 7 == 0 {
+        event_type: if tick.is_multiple_of(7) {
             EventType::Transaction
         } else {
             EventType::Login

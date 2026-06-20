@@ -1,1 +1,23 @@
+# Rust
 /target/
+**/*.rs.bk
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and transient run output
+*.log
+*.out
+*.err
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Codex/agent scratch state
+.agents/
+.codex/
