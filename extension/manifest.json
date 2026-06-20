@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Identity Trust Web Collector",
+  "version": "0.1.0",
+  "description": "Demo web-channel signal collector for the Identity Trust framework.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:8080/*", "http://localhost:8080/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"]
+    }
+  ]
+}

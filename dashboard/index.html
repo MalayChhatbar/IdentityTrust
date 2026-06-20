@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Identity Trust Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">IT</div>
+          <div>
+            <strong>Identity Trust</strong>
+            <span>IIT Gandhinagar demo</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="active" type="button">Live Risk</button>
+          <button type="button">Cases</button>
+          <button type="button">Policies</button>
+          <button type="button">Audit</button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Risk-based identity trust console</h1>
+            <p>Continuous validation across web, mobile, API, branch, and privileged access events.</p>
+          </div>
+          <div class="actions">
+            <button id="normalBtn" type="button">Send normal event</button>
+            <button id="riskBtn" class="danger" type="button">Trigger high risk</button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="Risk summary">
+          <article>
+            <span>Events</span>
+            <strong id="totalEvents">0</strong>
+          </article>
+          <article>
+            <span>Step-up</span>
+            <strong id="stepUps">0</strong>
+          </article>
+          <article>
+            <span>Hard blocks</span>
+            <strong id="blocks">0</strong>
+          </article>
+          <article>
+            <span>SOC alerts</span>
+            <strong id="socAlerts">0</strong>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="stream">
+            <div class="section-head">
+              <h2>Live assessments</h2>
+              <span id="socketState">Connecting</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Channel</th>
+                    <th>Event</th>
+                    <th>Score</th>
+                    <th>Decision</th>
+                    <th>Reason codes</th>
+                  </tr>
+                </thead>
+                <tbody id="eventRows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="detail">
+            <div class="section-head">
+              <h2>Selected case</h2>
+            </div>
+            <div id="detailPanel" class="empty">
+              Send an event to inspect its explainable risk factors.
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
